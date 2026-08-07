@@ -1,0 +1,1 @@
+I want to create a weather application. So, in order to make it, please checkout @README.md because in that file are the instructions about how I want it works. Besides, you have in that file how to get coords and the weather using those coords as ref.
