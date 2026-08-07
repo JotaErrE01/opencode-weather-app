@@ -12,6 +12,9 @@ let state: AppConfig = {
 
 export function loadConfig(): void {
   try {
+    state.defaultCity = null;
+    state.savedCities = [];
+    state.unit = "C";
     if (!fs.existsSync(CONFIG_FILE)) return;
     const data = fs.readFileSync(CONFIG_FILE, "utf8");
     const config = JSON.parse(data) as AppConfig;

@@ -4,7 +4,8 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "build": "bun build --compile src/index.ts --outfile weather",
+    "test": "bun test --watch",
+    "build": "bun test && bunx tsc && bun build --compile src/index.ts --outfile weather",
     "dev": "bun run --watch src/index.ts",
     "start": "bun run src/index.ts"
   },
