@@ -161,7 +161,8 @@ jobs:
           files: |
             artifacts/weather-linux/weather-linux
             artifacts/weather-macos/weather-macos
-            artifacts/weather-windows/weather-windows.exe          draft: false
+            artifacts/weather-windows/weather-windows.exe
+          draft: false
           prerelease: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
