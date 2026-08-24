@@ -19,12 +19,15 @@ jobs:
           - os: ubuntu-latest
             artifact-name: weather-linux
             binary-name: weather
+            asset-name: weather-linux
           - os: macos-latest
             artifact-name: weather-macos
             binary-name: weather
+            asset-name: weather-macos
           - os: windows-latest
             artifact-name: weather-windows
             binary-name: weather.exe
+            asset-name: weather-windows.exe
     steps:
       - uses: actions/checkout@v4
 
@@ -40,13 +43,13 @@ jobs:
         run: bun run build
 
       - name: Rename binary
-        run: mv ${{ matrix.binary-name }} ${{ matrix.artifact-name }}
+        run: mv ${{ matrix.binary-name }} ${{ matrix.asset-name }}
 
       - name: Upload binary
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.artifact-name }}
-          path: ${{ matrix.artifact-name }}
+          path: ${{ matrix.asset-name }}
           retention-days: 1
 
   release:
@@ -158,8 +161,7 @@ jobs:
           files: |
             artifacts/weather-linux/weather-linux
             artifacts/weather-macos/weather-macos
-            artifacts/weather-windows/weather-windows.exe
-          draft: false
+            artifacts/weather-windows/weather-windows.exe          draft: false
           prerelease: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
